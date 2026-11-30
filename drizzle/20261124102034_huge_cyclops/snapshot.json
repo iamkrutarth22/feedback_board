@@ -1,0 +1,1034 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "07de6efb-a270-413b-9f7a-e59d45ae6e30",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "request_status"
+      ],
+      "writes": [
+        "s|enum|public.request_status",
+        "n|enum|public.request_status",
+        "e|enum|public.request_status",
+        "n|type|public.request_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "request_type"
+      ],
+      "writes": [
+        "s|enum|public.request_type",
+        "n|enum|public.request_type",
+        "e|enum|public.request_type",
+        "n|type|public.request_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "boards"
+      ],
+      "writes": [
+        "s|tbl|public.boards",
+        "n|tbl|public.boards",
+        "e|tbl|public.boards",
+        "n|rel|public.boards",
+        "n|type|public.boards",
+        "n|rel|public.boards_pkey",
+        "n|rel|public.boards_slug_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "requests"
+      ],
+      "writes": [
+        "s|tbl|public.requests",
+        "n|tbl|public.requests",
+        "e|tbl|public.requests",
+        "n|rel|public.requests",
+        "n|type|public.requests",
+        "n|rel|public.requests_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.request_type",
+        "n|enum|public.request_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "upvotes"
+      ],
+      "writes": [
+        "s|tbl|public.upvotes",
+        "n|tbl|public.upvotes",
+        "e|tbl|public.upvotes",
+        "n|rel|public.upvotes",
+        "n|type|public.upvotes",
+        "n|rel|public.upvotes_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "boards",
+        "boards_owner_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.boards_owner_id_idx",
+        "n|idx|public.boards_owner_id_idx",
+        "e|idx|public.boards_owner_id_idx",
+        "n|rel|public.boards_owner_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.boards",
+        "n|sch|public",
+        "n|col|public.boards.owner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "requests",
+        "requests_board_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.requests_board_id_idx",
+        "n|idx|public.requests_board_id_idx",
+        "e|idx|public.requests_board_id_idx",
+        "n|rel|public.requests_board_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.requests",
+        "n|sch|public",
+        "n|col|public.requests.board_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "requests",
+        "requests_author_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.requests_author_id_idx",
+        "n|idx|public.requests_author_id_idx",
+        "e|idx|public.requests_author_id_idx",
+        "n|rel|public.requests_author_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.requests",
+        "n|sch|public",
+        "n|col|public.requests.author_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "upvotes",
+        "upvotes_request_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.upvotes_request_id_idx",
+        "n|idx|public.upvotes_request_id_idx",
+        "e|idx|public.upvotes_request_id_idx",
+        "n|rel|public.upvotes_request_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.upvotes",
+        "n|sch|public",
+        "n|col|public.upvotes.request_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "users",
+        "users_email_lower_idx"
+      ],
+      "writes": [
+        "s|idx|public.users_email_lower_idx",
+        "n|idx|public.users_email_lower_idx",
+        "e|idx|public.users_email_lower_idx",
+        "n|rel|public.users_email_lower_idx"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "users",
+        "users_username_lower_idx"
+      ],
+      "writes": [
+        "s|idx|public.users_username_lower_idx",
+        "n|idx|public.users_username_lower_idx",
+        "e|idx|public.users_username_lower_idx",
+        "n|rel|public.users_username_lower_idx"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "boards"
+      ],
+      "writes": [
+        "s|fk|public.boards.boards_owner_id_users_id_fkey",
+        "n|fk|public.boards.boards_owner_id_users_id_fkey",
+        "e|fk|public.boards.boards_owner_id_users_id_fkey",
+        "n|con|public.boards.boards_owner_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.boards",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.boards.owner_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "requests"
+      ],
+      "writes": [
+        "s|fk|public.requests.requests_board_id_boards_id_fkey",
+        "n|fk|public.requests.requests_board_id_boards_id_fkey",
+        "e|fk|public.requests.requests_board_id_boards_id_fkey",
+        "n|con|public.requests.requests_board_id_boards_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.requests",
+        "n|sch|public",
+        "n|tbl|public.boards",
+        "n|sch|public",
+        "n|col|public.requests.board_id",
+        "n|col|public.boards.id",
+        "e|uniqueness|public.boards.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "requests"
+      ],
+      "writes": [
+        "s|fk|public.requests.requests_author_id_users_id_fkey",
+        "n|fk|public.requests.requests_author_id_users_id_fkey",
+        "e|fk|public.requests.requests_author_id_users_id_fkey",
+        "n|con|public.requests.requests_author_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.requests",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.requests.author_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "upvotes"
+      ],
+      "writes": [
+        "s|fk|public.upvotes.upvotes_user_id_users_id_fkey",
+        "n|fk|public.upvotes.upvotes_user_id_users_id_fkey",
+        "e|fk|public.upvotes.upvotes_user_id_users_id_fkey",
+        "n|con|public.upvotes.upvotes_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.upvotes",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.upvotes.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "upvotes"
+      ],
+      "writes": [
+        "s|fk|public.upvotes.upvotes_request_id_requests_id_fkey",
+        "n|fk|public.upvotes.upvotes_request_id_requests_id_fkey",
+        "e|fk|public.upvotes.upvotes_request_id_requests_id_fkey",
+        "n|con|public.upvotes.upvotes_request_id_requests_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.upvotes",
+        "n|sch|public",
+        "n|tbl|public.requests",
+        "n|sch|public",
+        "n|col|public.upvotes.request_id",
+        "n|col|public.requests.id",
+        "e|uniqueness|public.requests.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "boards",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "requests",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "upvotes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "request_status",
+      "values": [
+        "open",
+        "planned",
+        "in_progress",
+        "done"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "request_type",
+      "values": [
+        "feature_request",
+        "suggestion",
+        "improvement"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "owner_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "board_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "author_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "type",
+      "type": "request_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "status",
+      "type": "request_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'open'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "upvotes",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "upvotes",
+      "name": "request_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "upvotes",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "username",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "password_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "email_verified_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "boards_owner_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "requests_board_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "board_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "requests_author_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "author_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "upvotes",
+      "name": "upvotes_request_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "request_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_email_lower_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "lower(\"email\")",
+          "isExpression": true,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_username_lower_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "lower(\"username\")",
+          "isExpression": true,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "boards_owner_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "owner_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "requests_board_id_boards_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "board_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "boards",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "requests_author_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "author_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "upvotes",
+      "name": "upvotes_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "upvotes",
+      "name": "upvotes_request_id_requests_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "request_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "requests",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "upvotes",
+      "name": "upvotes_pkey",
+      "columns": [
+        "user_id",
+        "request_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "boards_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "requests_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "boards_slug_key",
+      "nameExplicit": false,
+      "columns": [
+        "slug"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "boards_title_length_check",
+      "value": "char_length(\"title\") BETWEEN 3 AND 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "boards_description_length_check",
+      "value": "\"description\" IS NULL OR char_length(\"description\") <= 1000",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "boards",
+      "name": "boards_slug_format_check",
+      "value": "\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "requests_title_length_check",
+      "value": "char_length(\"title\") BETWEEN 3 AND 120",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "requests",
+      "name": "requests_description_length_check",
+      "value": "char_length(\"description\") BETWEEN 1 AND 5000",
+      "entityType": "checks"
+    }
+  ]
+}
