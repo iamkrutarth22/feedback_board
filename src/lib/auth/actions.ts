@@ -21,7 +21,6 @@ export type FormState =
 
 type PgErr = { code?: string; constraint?: string; constraint_name?: string };
 
-// Drizzle may wrap the driver error in `.cause`, so check both layers
 function uniqueViolation(err: unknown): string | null {
   const layers = [err, (err as { cause?: unknown } | null)?.cause] as PgErr[];
   for (const e of layers) {
@@ -32,7 +31,6 @@ function uniqueViolation(err: unknown): string | null {
 
 const BCRYPT_COST = 12; // same cost as your seed
 
-// Computed once, used to burn equal time when the email doesn't exist
 const DUMMY_HASH = hash("dummy-password-for-timing", BCRYPT_COST);
 
 export async function signup(
@@ -80,7 +78,7 @@ export async function signup(
   }
 
   await createSession(userId);
-  redirect("/"); // throws internally, so keep it outside try/catch
+  redirect("/"); 
 }
 
 export async function login(

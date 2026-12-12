@@ -31,13 +31,11 @@ export async function deleteSession () {
 export const getSession = cache(async () => {
   const jar = await cookies()
   const token = jar.get(SESSION_COOKIE)?.value
-  if (!token) return null // logged out: nothing to verify
-
-  await connection() // jwtVerify reads the current time for `exp`
+  if (!token) return null 
+  await connection() 
   return verifyToken(token)
 })
 
-// DB lookup so deleted users stop being "logged in" even with a valid token
 export const getCurrentUser = cache(async () => {
   const session = await getSession()
   if (!session) return null
