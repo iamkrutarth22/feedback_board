@@ -10,6 +10,7 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { loginSchema, signupSchema } from "@/lib/validations/auth";
 import { createSession, deleteSession } from "./session";
+import { safeRedirectPath } from "@/lib/utils/safeRedirect";
 
 export type FormState =
   | {
@@ -78,7 +79,7 @@ export async function signup(
   }
 
   await createSession(userId);
-  redirect("/"); 
+  redirect(safeRedirectPath(formData.get("next")));
 }
 
 export async function login(
@@ -115,7 +116,7 @@ export async function login(
   }
 
   await createSession(user.id);
-  redirect("/");
+  redirect(safeRedirectPath(formData.get("next")));
 }
 
 export async function logout() {

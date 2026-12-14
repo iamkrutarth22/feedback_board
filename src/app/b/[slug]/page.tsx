@@ -1,10 +1,14 @@
-import { requestStatusConfig, requestTypeConfig } from '@/lib/constants/boards'
-import { getBoardBySlug, getBoardRequests } from '@/lib/queries/boards'
-import { parseBoardFilters } from '@/lib/utils/parseBoardFilters'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
+import { requestStatusConfig, requestTypeConfig } from '@/lib/constants/boards'
+import { getBoardBySlug, getBoardRequests } from '@/lib/queries/boards'
+import { getUserVotedRequestIds } from '@/lib/queries/votes'
+import { getCurrentUser } from '@/lib/auth/session'
+import { parseBoardFilters } from '@/lib/utils/parseBoardFilters'
 import { FilterLinks } from './FilterLinks'
+import { NewRequestForm } from './NewRequestForm'
+import { UpvoteButton } from './UpvoteButton'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -35,22 +39,42 @@ async function BoardContent ({
   const board = await getBoardBySlug(slug)
   if (!board) notFound()
 
-  // const requests = await getBoardRequests(board.id, parseBoardFilters(query))
   const filters = parseBoardFilters(query)
-  const requests = await getBoardRequests(board.id, filters)
-  // ...
-  {
-    /* <p className='mt-2 text-gray-500'>{board.description}</p>
-<FilterLinks slug={slug} filters={filters} />
-<div className='mt-8 space-y-4'></div> */
-  }
+
+  // Cached, shared data (requests) and per-user runtime data (the session)
+  // are fetched side by side but kept separate.
+  const [requests, user] = await Promise.all([
+    getBoardRequests(board.id, filters),
+    getCurrentUser()
+  ])
+  const votedIds = new Set(
+    user ? await getUserVotedRequestIds(user.id, board.id) : []
+  )
+
   return (
     <>
       <h1 className='mt-6 text-3xl font-bold'>{board.title}</h1>
       <p className='mt-2 text-gray-500'>{board.description}</p>
-      {/* Request list goes here */}
+
+      {user ? (
+        <NewRequestForm slug={slug} />
+      ) : (
+        <p className='mt-8 rounded-xl border p-5 text-sm text-gray-600'>
+          <Link href='/login' className='text-blue-600 hover:underline'>
+            Log in
+          </Link>{' '}
+          to post a request or vote.
+        </p>
+      )}
+
       <FilterLinks slug={slug} filters={filters} />
+
       <div className='mt-8 space-y-4'>
+        {requests.length === 0 && (
+          <p className='text-gray-500'>
+            No requests match yet. Be the first to post one.
+          </p>
+        )}
         {requests.map(({ request, voteCount }) => {
           const type = requestTypeConfig[request.type]
           const status = requestStatusConfig[request.status]
@@ -63,7 +87,6 @@ async function BoardContent ({
                 >
                   {type.label}
                 </span>
-
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-medium ${status.color}`}
                 >
@@ -72,12 +95,18 @@ async function BoardContent ({
               </div>
 
               <h2 className='mt-3 text-lg font-semibold'>{request.title}</h2>
-
               <p className='mt-2 text-sm text-gray-600'>
                 {request.description}
               </p>
 
-              <p className='mt-4 text-sm font-medium'>▲ {voteCount} votes</p>
+              <div className='mt-4'>
+                <UpvoteButton
+                  requestId={request.id}
+                  count={voteCount}
+                  voted={votedIds.has(request.id)}
+                  loggedIn={!!user}
+                />
+              </div>
             </article>
           )
         })}

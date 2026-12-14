@@ -146,7 +146,7 @@ async function seed() {
       type: "feature_request" as const,
       status: "open" as const,
     },
-    {
+    { 
       id: "10000001-0000-4000-8000-000000000006",
       boardId: BOARD_1,
       authorId: USER_2,

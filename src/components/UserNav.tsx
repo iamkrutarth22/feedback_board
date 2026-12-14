@@ -17,7 +17,8 @@ export async function UserNav () {
 
   return (
     <nav className='flex items-center gap-4 text-sm'>
-      <Link href='/profile'>{user.username}</Link>
+      <Link href='/dashboard' className='hover:text-blue-600'>Dashboard</Link>
+      <Link href='/profile' className='hover:text-blue-600'>{user.username}</Link>
       <form action={logout}><button>Log out</button></form>
     </nav>
   )
